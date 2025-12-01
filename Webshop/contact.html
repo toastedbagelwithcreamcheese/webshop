@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPoint - Kapcsolat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo_teljes_gemini.png" alt="FocusPoint Logo" class="nav-logo">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Főoldal</a></li>
+                <li><a href="shop.html">Webshop</a></li>
+                <li><a href="calculator.html">Kalkulátor</a></li>
+                <li><a href="contact.html">Kapcsolat</a></li>
+            </ul>
+            <div class="nav-icons" style="display: flex; gap: 15px; margin-left: 20px; align-items: center;">
+                <a href="#" style="color: white; font-size: 1.5rem;"><ion-icon name="person-outline"></ion-icon></a>
+                <a href="cart.html" style="color: white; font-size: 1.5rem; position: relative;"><ion-icon name="cart-outline"></ion-icon><span class="cart-badge" style="display: none;">0</span></a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Lépj kapcsolatba velünk</h2>
+        <form id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="name">Teljes név:</label>
+                <input type="text" id="name" name="name" placeholder="Pl. Kiss János">
+                <small class="error-msg">A név megadása kötelező.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail cím:</label>
+                <input type="email" id="email" name="email" placeholder="pelda@email.com">
+                <small class="error-msg">Érvénytelen e-mail formátum.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Telefonszám:</label>
+                <input type="tel" id="phone" name="phone" placeholder="+36...">
+            </div>
+
+            <div class="form-group">
+                <label for="topic">Téma:</label>
+                <select id="topic" name="topic">
+                    <option value="">Válassz témát...</option>
+                    <option value="order">Rendeléssel kapcsolatban</option>
+                    <option value="tech">Technikai segítség</option>
+                    <option value="other">Egyéb</option>
+                </select>
+                <small class="error-msg">Kérjük válassz témát.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Visszahívás időpontja:</label>
+                <input type="date" id="date" name="date">
+            </div>
+
+            <div class="form-group">
+                <label>Sürgősség:</label>
+                <div>
+                    <input type="radio" id="normal" name="priority" value="normal" checked>
+                    <label for="normal" class="inline-label">Normál</label>
+                
+                    <input type="radio" id="urgent" name="priority" value="urgent">
+                    <label for="urgent" class="inline-label">Sürgős</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="checkbox" id="terms" name="terms">
+                <label for="terms" class="inline-label">Elfogadom az adatvédelmi irányelveket.</label>
+                <small class="error-msg">A feltételek elfogadása kötelező.</small>
+            </div>
+
+            <button type="submit" class="btn">Küldés</button>
+            <div id="successMessage" class="hidden">Sikeres küldés!</div>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-col">
+                <h3>FocusPoint</h3>
+                <p>A fotózás szerelmeseinek. Minőségi felszerelések szakértőktől.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="#" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="#" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a>
+                    <a href="#" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Navigáció</h3>
+                <ul>
+                    <li><a href="index.html"><ion-icon name="home-outline"></ion-icon> Főoldal</a></li>
+                    <li><a href="shop.html"><ion-icon name="bag-handle-outline"></ion-icon> Webshop</a></li>
+                    <li><a href="calculator.html"><ion-icon name="calculator-outline"></ion-icon> Kalkulátor</a></li>
+                    <li><a href="contact.html"><ion-icon name="mail-outline"></ion-icon> Kapcsolat</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Elérhetőség</h3>
+                <ul class="contact-info">
+                    <li>
+                        <ion-icon name="location"></ion-icon> 
+                        <span>1054 Budapest, Fotós utca 1.</span>
+                    </li>
+                    <li>
+                        <ion-icon name="call"></ion-icon> 
+                        <span>+36 30 123 4567</span>
+                    </li>
+                    <li>
+                        <ion-icon name="mail"></ion-icon> 
+                        <span>info@focuspoint.hu</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 FocusPoint Webshop. Minden jog fenntartva.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/validate.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

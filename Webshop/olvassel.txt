@@ -1,0 +1,22 @@
+Név: Kovács Bálint Imre
+Weboldal URL: [Itt lesz a GitHub Pages link, pl: https://neved.github.io/focuspoint/]
+
+Téma leírása:
+A weboldal egy fotós felszereléseket (fényképezőgépek, objektívek, drónok) értékesítő webshop bemutató oldala. A felhasználók tájékozódhatnak a termékekről, kapcsolatba léphetnek az üzlettel, és egy interaktív kalkulátor segítségével összeállíthatják a számukra ideális kezdőcsomagot.
+
+JavaScript kód leírása:
+A projekt három JavaScript fájlt tartalmaz a funkciók szétválasztása érdekében.
+1. main.js: A reszponzív hamburger menü nyitását és zárását vezérli.
+2. validate.js: A kapcsolati űrlap (contact.html) kliens oldali validációját végzi. Ellenőrzi a név, email (RegExp), téma és checkbox mezőket, hibaüzenetet jelenít meg, ha hiányosak.
+3. calculator.js: A kalkulátor oldalon található program. Összeadja a kiválasztott váz, objektív és kiegészítők árát, formázva kiírja a végösszeget, és vizuálisan megjeleníti egy sávon (progress bar), valamint szöveges értékelést ad a költségszint alapján.
+
+Betűtípus:
+Google Fonts - Poppins (https://fonts.google.com/specimen/Poppins)
+Bekötés: HTML head részben link taggel.
+
+Külső források:
+A kódbázis saját munka, az alapstruktúra kialakításában AI asszisztens nyújtott segítséget, amelyet a követelményeknek megfelelően testreszabtam és kiegészítettem.
+
+Felhasznált külső könyvtárak:
+- Ionicons (https://ionic.io/ionicons): Ingyenes, nyílt forráskódú ikonkészlet a közösségi média és navigációs ikonok megjelenítéséhez.
+  Bekötés módja: CDN script a HTML fájlok végén.

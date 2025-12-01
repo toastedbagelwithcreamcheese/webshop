@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FocusPoint - Professzionális fotós felszerelések webáruháza.">
+    <meta name="author" content="Saját Neved">
+    <title>FocusPoint - Főoldal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo_teljes_gemini.png" alt="FocusPoint Logo" class="nav-logo">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Főoldal</a></li>
+                <li><a href="shop.html">Webshop</a></li>
+                <li><a href="calculator.html">Kalkulátor</a></li>
+                <li><a href="contact.html">Kapcsolat</a></li>
+            </ul>
+            <div class="nav-icons" style="display: flex; gap: 15px; margin-left: 20px; align-items: center;">
+                <a href="#" style="color: white; font-size: 1.5rem;"><ion-icon name="person-outline"></ion-icon></a>
+                <a href="cart.html" style="color: white; font-size: 1.5rem; position: relative;"><ion-icon name="cart-outline"></ion-icon><span class="cart-badge" style="display: none;">0</span></a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Örökítsd meg a pillanatot</h1>
+                <p>Fedezd fel a professzionális alkotás szabadságát.</p>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn btn-primary">
+                        <ion-icon name="bag-handle-outline"></ion-icon> Vásárlás
+                    </a>
+                    <a href="calculator.html" class="btn btn-outline">
+                        <ion-icon name="construct-outline"></ion-icon> Szett összeállító
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories container">
+            <h2 class="section-title">Kategóriák</h2>
+            
+            <div class="category-grid">
+                
+                <a href="shop.html" class="cat-card">
+                    <div class="card-img-wrapper">
+                        <img src="img/cat_1_gemini.png" alt="Fényképezőgépek">
+                    </div>
+                    <div class="card-content">
+                        <h3>Fényképezőgépek</h3>
+                        <p>DSLR és MILC vázak profiknak.</p>
+                        <span class="link-text">Megnézem <ion-icon name="arrow-forward-outline"></ion-icon></span>
+                    </div>
+                </a>
+
+                <a href="shop.html" class="cat-card">
+                    <div class="card-img-wrapper">
+                        <img src="img/cat_2_gemini.png" alt="Objektívek">
+                    </div>
+                    <div class="card-content">
+                        <h3>Objektívek</h3>
+                        <p>Minden gyújtótávolságra.</p>
+                        <span class="link-text">Megnézem <ion-icon name="arrow-forward-outline"></ion-icon></span>
+                    </div>
+                </a>
+
+                <a href="shop.html" class="cat-card">
+                    <div class="card-img-wrapper">
+                        <img src="img/cat_3_gemini.png" alt="Drónok">
+                    </div>
+                    <div class="card-content">
+                        <h3>Drónok</h3>
+                        <p>Légi felvételek kompromisszumok nélkül.</p>
+                        <span class="link-text">Megnézem <ion-icon name="arrow-forward-outline"></ion-icon></span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-col">
+                <h3>FocusPoint</h3>
+                <p>A fotózás szerelmeseinek. Minőségi felszerelések szakértőktől.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="#" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="#" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a>
+                    <a href="#" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Navigáció</h3>
+                <ul>
+                    <li><a href="index.html"><ion-icon name="home-outline"></ion-icon> Főoldal</a></li>
+                    <li><a href="shop.html"><ion-icon name="bag-handle-outline"></ion-icon> Webshop</a></li>
+                    <li><a href="calculator.html"><ion-icon name="calculator-outline"></ion-icon> Kalkulátor</a></li>
+                    <li><a href="contact.html"><ion-icon name="mail-outline"></ion-icon> Kapcsolat</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Elérhetőség</h3>
+                <ul class="contact-info">
+                    <li>
+                        <ion-icon name="location"></ion-icon> 
+                        <span>1054 Budapest, Fotós utca 1.</span>
+                    </li>
+                    <li>
+                        <ion-icon name="call"></ion-icon> 
+                        <span>+36 30 123 4567</span>
+                    </li>
+                    <li>
+                        <ion-icon name="mail"></ion-icon> 
+                        <span>info@focuspoint.hu</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 FocusPoint Webshop. Minden jog fenntartva.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/main.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
