@@ -1,14 +1,38 @@
 Név: Kovács Bálint Imre
-Weboldal URL: [Itt lesz a GitHub Pages link, pl: https://neved.github.io/focuspoint/]
+Weboldal URL: https://github.com/toastedbagelwithcreamcheese/webshop
 
 Téma leírása:
-A weboldal egy fotós felszereléseket (fényképezőgépek, objektívek, drónok) értékesítő webshop bemutató oldala. A felhasználók tájékozódhatnak a termékekről, kapcsolatba léphetnek az üzlettel, és egy interaktív kalkulátor segítségével összeállíthatják a számukra ideális kezdőcsomagot.
+A weboldal egy fotós felszereléseket (fényképezőgépek, objektívek, drónok) értékesítő webshop bemutató oldala. A felhasználók tájékozódhatnak a termékekről, szűrhetik és rendezhetik azokat, kosárba helyezhetik a kiválasztott eszközöket, és végigvihetnek egy szimulált vásárlási folyamatot. Emellett lehetőség van regisztrációra és bejelentkezésre, kapcsolatfelvételre, valamint egy interaktív kalkulátor segítségével ideális kezdőcsomag összeállítására.
 
 JavaScript kód leírása:
-A projekt három JavaScript fájlt tartalmaz a funkciók szétválasztása érdekében.
-1. main.js: A reszponzív hamburger menü nyitását és zárását vezérli.
-2. validate.js: A kapcsolati űrlap (contact.html) kliens oldali validációját végzi. Ellenőrzi a név, email (RegExp), téma és checkbox mezőket, hibaüzenetet jelenít meg, ha hiányosak.
-3. calculator.js: A kalkulátor oldalon található program. Összeadja a kiválasztott váz, objektív és kiegészítők árát, formázva kiírja a végösszeget, és vizuálisan megjeleníti egy sávon (progress bar), valamint szöveges értékelést ad a költségszint alapján.
+A projekt öt JavaScript fájlt tartalmaz a funkciók logikus szétválasztása érdekében.
+
+1. main.js: A globális funkciókat kezeli, amelyek minden oldalon elérhetőek.
+   - A reszponzív hamburger menü vezérlése.
+   - A kosár ikonon lévő számláló (badge) frissítése a localStorage alapján.
+   - A bejelentkezési és regisztrációs modális ablakok kezelése és a felhasználói állapot mentése (localStorage).
+   - "Toast" értesítések megjelenítése felhasználói interakciók után.
+
+2. shop.js: A Webshop (shop.html) oldal működéséért felel.
+   - A termékek dinamikus kirajzolása JSON adatstruktúrából.
+   - Termékek szűrése kategóriák szerint és rendezése ár alapján (növekvő/csökkenő).
+   - Képgaléria kezelése (képek léptetése) a termékkártyákon.
+   - "Kosárba" gomb funkcionalitásának megvalósítása.
+
+3. cart.js: A Kosár (cart.html) oldal logikáját tartalmazza.
+   - A kosár tartalmának listázása, tételek módosítása (mennyiség növelése/csökkentése) és törlése.
+   - Szállítási mód kiválasztása és a végösszeg dinamikus újraszámolása.
+   - Kétlépcsős pénztár folyamat (adatmegadás, számlázási cím kezelése).
+   - A rendelés véglegesítése és a sikeres vásárlás visszajelzése.
+
+4. validate.js: A kapcsolati űrlap (contact.html) kliens oldali validációját végzi.
+   - Ellenőrzi a név, email (RegExp), téma és checkbox mezőket.
+   - Valós idejű hibaüzeneteket jelenít meg hiányos vagy hibás kitöltés esetén.
+
+5. calculator.js: A kalkulátor oldalon található program.
+   - Dinamikusan tölti fel a legördülő menüket és checkboxokat a termékadatok alapján.
+   - Összeadja a kiválasztott váz, objektív és kiegészítők árát.
+   - Formázva kiírja a végösszeget, vizuálisan megjeleníti egy sávon (progress bar), valamint szöveges értékelést ad a költségszint alapján.
 
 Betűtípus:
 Google Fonts - Poppins (https://fonts.google.com/specimen/Poppins)
