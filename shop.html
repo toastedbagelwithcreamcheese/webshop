@@ -115,6 +115,66 @@
         </div>
     </footer>
 
+    <div id="authModal" class="modal-overlay">
+        <div class="auth-box">
+            <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            
+            <div id="authForms">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="switchAuthTab('login')">Bejelentkezés</div>
+                    <div class="auth-tab" onclick="switchAuthTab('register')">Regisztráció</div>
+                </div>
+
+                <div id="loginView" class="auth-view active">
+                    <div class="form-group">
+                        <label>E-mail cím</label>
+                        <input type="email" id="loginEmail" placeholder="pelda@email.hu">
+                    </div>
+                    <div class="form-group">
+                        <label>Jelszó</label>
+                        <input type="password" id="loginPass" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="handleLogin()">Belépés</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #666;">
+                        Nincs még fiókod? <a href="#" style="color: var(--accent-color);" onclick="switchAuthTab('register')">Regisztrálj!</a>
+                    </p>
+                </div>
+
+                <div id="registerView" class="auth-view">
+                    <div class="form-group">
+                        <label>Teljes név</label>
+                        <input type="text" id="regName" placeholder="Kovács János">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail cím</label>
+                        <input type="email" id="regEmail" placeholder="pelda@email.hu">
+                    </div>
+                    <div class="form-group">
+                        <label>Jelszó</label>
+                        <input type="password" id="regPass" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="handleRegister()">Regisztráció</button>
+                </div>
+            </div>
+
+            <div id="profileView" style="display: none;">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <ion-icon name="person"></ion-icon>
+                    </div>
+                    <div class="welcome-text">Üdvözlünk, <span id="displayUserName">Felhasználó</span>!</div>
+                    <div class="user-email" id="displayUserEmail">email@cim.hu</div>
+                </div>
+                
+                <div style="border-top: 1px solid #eee; padding-top: 15px;">
+                    <button class="btn btn-outline full-width" style="border-color: #e74c3c; color: #ffffff;" onclick="handleLogout()">
+                        <ion-icon name="log-out-outline"></ion-icon> Kijelentkezés
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="toast" class="toast"></div>
 
     <script src="js/main.js"></script>

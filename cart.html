@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPoint - Kosár</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo_teljes_gemini.png" alt="FocusPoint Logo" class="nav-logo">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Főoldal</a></li>
+                <li><a href="shop.html">Webshop</a></li>
+                <li><a href="calculator.html">Kalkulátor</a></li>
+                <li><a href="contact.html">Kapcsolat</a></li>
+            </ul>
+            
+            <div class="nav-icons" style="display: flex; gap: 15px; margin-left: 20px; align-items: center;">
+                <a href="#" style="color: white; font-size: 1.5rem;"><ion-icon name="person-outline"></ion-icon></a>
+                <a href="cart.html" class="active" style="color: white; font-size: 1.5rem; position: relative;">
+                    <ion-icon name="cart-outline"></ion-icon>
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+            </div>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container cart-page-container">
+        <h2>Kosár tartalma</h2>
+        
+        <div style="text-align: center; margin-bottom: 30px; color: #888;">
+            <span id="step1-indicator" style="color: var(--accent-color); font-weight: bold;">1. Kosár áttekintése</span> 
+            <ion-icon name="chevron-forward-outline" style="vertical-align: middle; margin: 0 10px;"></ion-icon> 
+            <span id="step2-indicator">2. Szállítási adatok</span>
+        </div>
+
+        <div class="cart-layout">
+            <div class="left-column">
+                
+                <div id="step-cart-items">
+                    <div class="cart-items-list" id="cartItemsContainer">
+                        <p>A kosár betöltése...</p>
+                    </div>
+                </div>
+
+                <div id="step-checkout-form" class="checkout-form-box" style="display: none;">
+                    <h3 style="margin-bottom: 20px;">Válassz szállítási módot</h3>
+                    
+                    <div class="shipping-options">
+                        <label class="shipping-card selected" onclick="selectShipping(this, 1990)">
+                            <input type="radio" name="shipping" value="1990" checked>
+                            <ion-icon name="cube-outline"></ion-icon>
+                            <h4>GLS Házhozszállítás</h4>
+                            <span class="price">+1.990 Ft</span>
+                        </label>
+                        
+                        <label class="shipping-card" onclick="selectShipping(this, 1290)">
+                            <input type="radio" name="shipping" value="1290">
+                            <ion-icon name="briefcase-outline"></ion-icon>
+                            <h4>Foxpost Automata</h4>
+                            <span class="price">+1.290 Ft</span>
+                        </label>
+                        
+                        <label class="shipping-card" onclick="selectShipping(this, 0)">
+                            <input type="radio" name="shipping" value="0">
+                            <ion-icon name="storefront-outline"></ion-icon>
+                            <h4>Személyes átvétel</h4>
+                            <span class="price">Ingyenes</span>
+                        </label>
+                    </div>
+
+                    <h3 style="margin-bottom: 15px; margin-top: 30px;">Szállítási adatok</h3>
+                    <div class="form-group">
+                        <label for="customerName">Teljes név</label>
+                        <input type="text" id="customerName" placeholder="Pl. Kovács János" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">E-mail cím</label>
+                        <input type="email" id="customerEmail" placeholder="pelda@email.hu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Szállítási cím</label>
+                        <input type="text" id="customerAddress" placeholder="Irányítószám, Város, Utca, Házszám" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerNote">Megjegyzés (opcionális)</label>
+                        <textarea id="customerNote" rows="2" placeholder="Pl. kapukód, emelet"></textarea>
+                    </div>
+
+                    <h3 style="margin-bottom: 15px; margin-top: 30px;">Számlázási adatok</h3>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="checkbox" id="sameAddress" checked onchange="toggleBillingAddress()" style="width: auto; margin-right: 10px;">
+                            Megegyezik a szállítási címmel
+                        </label>
+                    </div>
+
+                    <div id="billingAddressContainer" style="display: none;">
+                        <div class="form-group">
+                            <label for="billingName">Számlázási név / Cégnév</label>
+                            <input type="text" id="billingName" placeholder="Pl. Kovács Bt.">
+                        </div>
+                        <div class="form-group">
+                            <label for="taxNumber">Adószám (opcionális)</label>
+                            <input type="text" id="taxNumber" placeholder="Pl. 12345678-1-42">
+                        </div>
+                        <div class="form-group">
+                            <label for="billingAddress">Számlázási cím</label>
+                            <input type="text" id="billingAddress" placeholder="Irányítószám, Város, Utca, Házszám">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline" style="color: #666; border-color: #ccc; margin-top: 10px;" onclick="backToCart()">
+                        <ion-icon name="arrow-back-outline"></ion-icon> Vissza a kosárhoz
+                    </button>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Rendelés összesítése</h3>
+                <div class="summary-row">
+                    <span>Részösszeg:</span>
+                    <span id="subTotal">0 Ft</span>
+                </div>
+                <div class="summary-row">
+                    <span>Szállítás:</span>
+                    <span id="shippingCostDisplay">1.990 Ft</span>
+                </div>
+                <hr>
+                <div class="summary-row total">
+                    <span>Végösszeg:</span>
+                    <span id="grandTotal">0 Ft</span>
+                </div>
+                
+                <button id="mainActionBtn" class="btn btn-primary full-width" onclick="proceedToCheckout()">
+                    Tovább a szállítási adatokhoz
+                </button>
+                
+                <a href="shop.html" class="continue-shopping">Vásárlás folytatása</a>
+            </div>
+        </div>
+    </main>
+
+    <div id="successModal" class="modal-overlay">
+        <div class="success-modal">
+            <div class="success-icon">
+                <ion-icon name="checkmark-outline"></ion-icon>
+            </div>
+            <h2>Köszönjük a rendelésed!</h2>
+            <p>A rendelésed sikeresen rögzítettük.</p>
+            
+            <div class="order-details">
+                <div class="detail-row">
+                    <span>Rendelés azonosító:</span>
+                    <span style="font-weight: bold;" id="orderId">#FP-0000</span>
+                </div>
+                <div class="detail-row">
+                    <span>Vásárló:</span>
+                    <span id="modalName">-</span>
+                </div>
+                <div class="detail-row">
+                    <span>Fizetendő:</span>
+                    <span id="modalTotal">-</span>
+                </div>
+                <div class="detail-row final">
+                    <span>Státusz:</span>
+                    <span style="color: #2ecc71;">Feldolgozás alatt</span>
+                </div>
+            </div>
+
+            <p style="font-size: 0.9rem; color: #777; margin-bottom: 20px;">A visszaigazolást elküldtük az e-mail címedre.</p>
+            
+            <a href="index.html" class="btn btn-primary">Vissza a főoldalra</a>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>FocusPoint</h3>
+                <p>A fotózás szerelmeseinek. Minőségi felszerelések szakértőktől.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="#" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="#" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a>
+                    <a href="#" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Navigáció</h3>
+                <ul>
+                    <li><a href="index.html"><ion-icon name="home-outline"></ion-icon> Főoldal</a></li>
+                    <li><a href="shop.html"><ion-icon name="bag-handle-outline"></ion-icon> Webshop</a></li>
+                    <li><a href="calculator.html"><ion-icon name="calculator-outline"></ion-icon> Kalkulátor</a></li>
+                    <li><a href="contact.html"><ion-icon name="mail-outline"></ion-icon> Kapcsolat</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Elérhetőség</h3>
+                <ul class="contact-info">
+                    <li><ion-icon name="location"></ion-icon> <span>1054 Budapest, Fotós utca 1.</span></li>
+                    <li><ion-icon name="call"></ion-icon> <span>+36 30 123 4567</span></li>
+                    <li><ion-icon name="mail"></ion-icon> <span>info@focuspoint.hu</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FocusPoint Webshop. Minden jog fenntartva.</p>
+        </div>
+    </footer>
+
+    <div id="authModal" class="modal-overlay">
+        <div class="auth-box">
+            <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            
+            <div id="authForms">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="switchAuthTab('login')">Bejelentkezés</div>
+                    <div class="auth-tab" onclick="switchAuthTab('register')">Regisztráció</div>
+                </div>
+
+                <div id="loginView" class="auth-view active">
+                    <div class="form-group">
+                        <label>E-mail cím</label>
+                        <input type="email" id="loginEmail" placeholder="pelda@email.hu">
+                    </div>
+                    <div class="form-group">
+                        <label>Jelszó</label>
+                        <input type="password" id="loginPass" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="handleLogin()">Belépés</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #666;">
+                        Nincs még fiókod? <a href="#" style="color: var(--accent-color);" onclick="switchAuthTab('register')">Regisztrálj!</a>
+                    </p>
+                </div>
+
+                <div id="registerView" class="auth-view">
+                    <div class="form-group">
+                        <label>Teljes név</label>
+                        <input type="text" id="regName" placeholder="Kovács János">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail cím</label>
+                        <input type="email" id="regEmail" placeholder="pelda@email.hu">
+                    </div>
+                    <div class="form-group">
+                        <label>Jelszó</label>
+                        <input type="password" id="regPass" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="handleRegister()">Regisztráció</button>
+                </div>
+            </div>
+
+            <div id="profileView" style="display: none;">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <ion-icon name="person"></ion-icon>
+                    </div>
+                    <div class="welcome-text">Üdvözlünk, <span id="displayUserName">Felhasználó</span>!</div>
+                    <div class="user-email" id="displayUserEmail">email@cim.hu</div>
+                </div>
+                
+                <div style="border-top: 1px solid #eee; padding-top: 15px;">
+                    <button class="btn btn-outline full-width" style="border-color: #e74c3c; color: #e74c3c;" onclick="handleLogout()">
+                        <ion-icon name="log-out-outline"></ion-icon> Kijelentkezés
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

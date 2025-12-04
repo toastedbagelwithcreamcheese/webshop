@@ -44,28 +44,69 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    function populateLensCheckboxes(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        const lenses = productsData
+            .filter(item => item.category === "lens")
+            .sort((a, b) => a.price - b.price);
+
+        lenses.forEach(lens => {
+            const wrapper = document.createElement("div");
+            wrapper.style.marginBottom = "8px"; 
+            wrapper.style.display = "flex";
+            wrapper.style.alignItems = "center";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.id = `lens-${lens.id}`;
+            checkbox.value = lens.price;
+            checkbox.className = "lens-checkbox";
+            checkbox.style.marginRight = "10px";
+
+            const label = document.createElement("label");
+            label.htmlFor = `lens-${lens.id}`;
+            label.textContent = `${lens.name} (${lens.price.toLocaleString('hu-HU')} Ft)`;
+            label.style.cursor = "pointer";
+            label.style.fontSize = "0.95rem";
+
+            wrapper.appendChild(checkbox);
+            wrapper.appendChild(label);
+            container.appendChild(wrapper);
+        });
+    }
+
     populateSelect("cameraSelect", "camera");
-    populateSelect("lensSelect", "lens");
+    populateLensCheckboxes("lensContainer");
     populateSelect("accessorySelect", "accessory");
     populateSelect("droneSelect", "drone");
 
     if (calcBtn) {
         calcBtn.addEventListener("click", function() {
-            const cameraPrice = parseInt(document.getElementById("cameraSelect").value);
-            const lensPrice = parseInt(document.getElementById("lensSelect").value);
-            const dronePrice = parseInt(document.getElementById("droneSelect").value);
+            const cameraPrice = parseInt(document.getElementById("cameraSelect").value) || 0;
+            const accessoryPrice = parseInt(document.getElementById("accessorySelect").value) || 0;
+            const dronePrice = parseInt(document.getElementById("droneSelect").value) || 0;
             
+            let lensesTotal = 0;
+            const checkedLenses = document.querySelectorAll('.lens-checkbox:checked');
+            checkedLenses.forEach(box => {
+                lensesTotal += parseInt(box.value);
+            });
+
             let extrasTotal = 0;
             if (document.getElementById("bag").checked) extrasTotal += parseInt(document.getElementById("bag").value);
             if (document.getElementById("sdcard").checked) extrasTotal += parseInt(document.getElementById("sdcard").value);
 
-            const total = cameraPrice + lensPrice + dronePrice + extrasTotal;
+            const total = cameraPrice + lensesTotal + accessoryPrice + dronePrice + extrasTotal;
             const resultArea = document.getElementById("resultArea");
             resultArea.classList.remove("hidden");
             
             document.getElementById("totalPrice").textContent = total.toLocaleString('hu-HU') + " Ft";
 
-            const maxBudget = 2500000;
+            const maxBudget = 2000000;
             let percentage = (total / maxBudget) * 100;
             if (percentage > 100) percentage = 100;
 
@@ -79,13 +120,13 @@ document.addEventListener("DOMContentLoaded", function() {
                  progressBar.style.backgroundColor = "#95a5a6";
             } else if (total < 150000) {
                 comment.textContent = "Ez egy gazdaságos, de remek kezdő szett!";
-                progressBar.style.backgroundColor = "#2ecc71"; // zöld
-            } else if (total < 500000) {
+                progressBar.style.backgroundColor = "#2ecc71";
+            } else if (total < 800000) {
                 comment.textContent = "Ez már egy komolyabb felszerelés lelkes amatőröknek.";
-                progressBar.style.backgroundColor = "#f1c40f"; // sárga
+                progressBar.style.backgroundColor = "#f1c40f";
             } else {
                 comment.textContent = "Ez egy profi munkaeszköz-szintű összeállítás!";
-                progressBar.style.backgroundColor = "#e74c3c"; // piros
+                progressBar.style.backgroundColor = "#e74c3c";
             }
         });
     }
