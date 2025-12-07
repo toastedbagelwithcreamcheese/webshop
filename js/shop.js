@@ -155,7 +155,7 @@ const products = [
         id: 20,
         name: "Canon EF 24-105mm f/4 L IS USM",
         price: 149990,
-        images: ["img/_MG_6831.jpg", "img/_MG_6827.jpg", "img/_MG_6815.jpg", "img/_MG_6833.jpg"],
+        images: ["img/IMG_2561.jpg", "img/IMG_2562.jpg", "img/IMG_2563.jpg", "img/IMG_2564.jpg"],
         category: "lens",
         desc: "Kompakt teleobjektív képstabilizátorral."
     },
@@ -163,7 +163,7 @@ const products = [
         id: 21,
         name: "Canon EF 70-200mm f/4 L USM",
         price: 149990,
-        images: ["img/_MG_6799.jpg", "img/_MG_6804.jpg", "img/_MG_6802.jpg", "img/_MG_6810.jpg", "img/_MG_6807.jpg"],
+        images: ["img/IMG_2556.jpg", "img/IMG_2557.jpg", "img/IMG_2558.jpg", "img/IMG_2559.jpg", "img/IMG_2560.jpg"],
         category: "lens",
         desc: "Kompakt teleobjektív képstabilizátorral."
     },
@@ -171,7 +171,7 @@ const products = [
         id: 22,
         name: "Sigma 24-70mm f/2.8 EX DG Macro (Canon)",
         price: 159990,
-        images: ["img/_MG_6834.jpg", "img/_MG_6837.jpg", "img/_MG_6839.jpg"],
+        images: ["img/IMG_2565.jpg", "img/IMG_2566.jpg", "img/IMG_2567.jpg"],
         category: "lens",
         desc: "Kompakt teleobjektív képstabilizátorral."
     },
