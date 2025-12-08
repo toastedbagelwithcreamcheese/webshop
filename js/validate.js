@@ -29,6 +29,23 @@ document.addEventListener("DOMContentLoaded", function() {
                 emailError.style.display = "none";
             }
 
+            const phoneInput = document.getElementById("phone");
+            const phoneError = phoneInput.nextElementSibling;
+            const phonePattern = /^[0-9+]+$/;
+            if (phoneInput.value.trim() !== "") {
+                if (!phonePattern.test(phoneInput.value)) {
+                    phoneInput.classList.add("input-error");
+                    if(phoneError) phoneError.style.display = "block";
+                    isValid = false;
+                } else {
+                    phoneInput.classList.remove("input-error");
+                    if(phoneError) phoneError.style.display = "none";
+                }
+            } else {
+                phoneInput.classList.remove("input-error");
+                if(phoneError) phoneError.style.display = "none";
+            }
+
             const topicSelect = document.getElementById("topic");
             const topicError = topicSelect.nextElementSibling;
             if (topicSelect.value === "") {
@@ -38,6 +55,24 @@ document.addEventListener("DOMContentLoaded", function() {
             } else {
                 topicSelect.classList.remove("input-error");
                 topicError.style.display = "none";
+            }
+
+            const dateInput = document.getElementById("date");
+            const dateError = dateInput.nextElementSibling;
+            
+            if (dateInput.value !== "") {
+                const selectedDate = new Date(dateInput.value);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0); 
+                
+                if (selectedDate < today) {
+                    dateInput.classList.add("input-error");
+                    if(dateError) dateError.style.display = "block";
+                    isValid = false;
+                } else {
+                    dateInput.classList.remove("input-error");
+                    if(dateError) dateError.style.display = "none";
+                }
             }
 
             const termsCheckbox = document.getElementById("terms");
